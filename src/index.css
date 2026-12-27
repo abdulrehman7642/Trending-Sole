@@ -5,8 +5,8 @@
 @theme {
   --color-primary: #1B1B1B;
   --color-ivory: #F4EFE6;
-  --color-gold: #C6A15B;
-  --color-gold-light: #D8B974;
+  --color-gold: #E4572E;
+  --color-gold-light: #F07856;
   --color-terracotta: #E4572E;
   --color-slate: #3A3A3A;
   --color-slate-light: #5A5A5A;
@@ -37,7 +37,7 @@
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #C6A15B transparent;
+    scrollbar-color: #E4572E transparent;
   }
 
   *::-webkit-scrollbar {
@@ -50,7 +50,7 @@
   }
 
   *::-webkit-scrollbar-thumb {
-    background-color: #C6A15B;
+    background-color: #E4572E;
     border-radius: 2px;
   }
 }
