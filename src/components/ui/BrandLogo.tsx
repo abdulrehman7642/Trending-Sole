@@ -1,7 +1,5 @@
-export default function BrandLogo({ inverse = false }: { inverse?: boolean }) {
+export default function BrandLogo() {
   return (
-    <span className={inverse ? 'inline-flex items-center whitespace-nowrap rounded-sm bg-ivory px-2 py-1' : 'inline-flex items-center whitespace-nowrap'}>
-      <img src="/logo.svg" alt="Trending Sole" className="h-12 w-auto sm:h-14" />
-    </span>
+    <img src="/logo.svg" alt="TREND SOLE UAE Official Logo" className="block h-12 w-12 rounded-full object-cover sm:h-14 sm:w-14" />
   );
 }

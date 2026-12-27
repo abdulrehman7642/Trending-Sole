@@ -36,7 +36,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         <div className="px-5 py-6 border-b border-ivory/10 flex items-center justify-between">
           {sidebarOpen && (
             <div>
-              <div className="font-serif text-xl tracking-wider">Trending Sole</div>
+              <div className="font-serif text-xl tracking-wider">TREND SOLE UAE</div>
               <div className="text-[9px] tracking-widest uppercase text-ivory/40 mt-0.5">Admin Portal</div>
             </div>
           )}

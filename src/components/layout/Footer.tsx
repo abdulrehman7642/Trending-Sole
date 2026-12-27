@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="max-w-screen-xl mx-auto px-6 lg:px-10 pt-16 pb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
         {/* Brand */}
         <div>
-          <div className="mb-4"><BrandLogo inverse /></div>
+          <div className="mb-4"><BrandLogo /></div>
           <p className="text-sm leading-relaxed text-ivory/60 mb-6">
             Every Step, Refined. Premium footwear crafted for the modern Western Asia wardrobe.
           </p>
@@ -76,7 +76,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-ivory/10 max-w-screen-xl mx-auto px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory/40">
-        <span>© 2024 Trending Sole. All rights reserved.</span>
+        <span>© 2024 TREND SOLE UAE. All rights reserved.</span>
         <div className="flex gap-6">
           {['Privacy Policy', 'Terms of Service', 'Cookie Policy'].map((t) => (
             <button key={t} className="hover:text-ivory/60 transition-colors">{t}</button>

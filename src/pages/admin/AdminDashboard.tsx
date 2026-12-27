@@ -35,7 +35,7 @@ export default function AdminDashboard() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="font-serif text-3xl text-primary">Good Morning, Admin</h2>
-          <p className="text-sm text-muted mt-1">Here's what's happening with Trending Sole today.</p>
+          <p className="text-sm text-muted mt-1">Here's what's happening with TREND SOLE UAE today.</p>
         </div>
         <div className="flex gap-3">
           <button

@@ -179,7 +179,7 @@ export default function HomePage() {
               Crafted for<br />Every Occasion
             </h2>
             <p className="text-ivory/60 text-sm leading-relaxed mb-8 max-w-md">
-              From the boardroom to weekend escapes, Trending Sole's curated collections move with you — elegant, purposeful, and distinctly refined.
+              From the boardroom to weekend escapes, TREND SOLE UAE's curated collections move with you — elegant, purposeful, and distinctly refined.
             </p>
             <div className="flex gap-4">
               <button onClick={() => navigate('plp-men')} className="bg-gold text-primary text-xs tracking-widest uppercase px-6 py-3.5 font-semibold hover:bg-gold-light transition-colors">
@@ -250,7 +250,7 @@ export default function HomePage() {
       <section className="bg-primary py-16 px-6 lg:px-10">
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-xs tracking-[0.3em] uppercase text-gold font-medium mb-3">Stay in the Loop</p>
-          <h2 className="font-serif text-4xl text-ivory mb-4">The Trending Sole Edit</h2>
+          <h2 className="font-serif text-4xl text-ivory mb-4">The TREND SOLE UAE Edit</h2>
           <p className="text-ivory/60 text-sm mb-8 leading-relaxed">
             New collections, exclusive previews, and style inspiration delivered to your inbox.
           </p>
