@@ -88,7 +88,7 @@ export default function HomePage() {
             inert={i !== heroIdx}
             className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${i === heroIdx ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
           >
-            <img src={slide.bg} alt={slide.title} className={`w-full h-full object-cover opacity-60 ${i === heroIdx ? 'hero-image-enter' : ''}`} />
+            <img src={slide.bg} alt={slide.title} className="w-full h-full object-cover opacity-60" />
             <div className="absolute inset-0 bg-gradient-to-r from-primary/80 via-primary/30 to-transparent" />
           </div>
         ))}

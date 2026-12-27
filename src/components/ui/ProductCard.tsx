@@ -20,7 +20,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   return (
     <div
-      className="group flex flex-col bg-card rounded-sm overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:transform-none cursor-pointer"
+      className="group flex flex-col bg-card rounded-sm overflow-hidden transition-shadow hover:shadow-lg cursor-pointer"
       onMouseEnter={() => { setHovered(true); if (product.images[1]) setImgIdx(1); }}
       onMouseLeave={() => { setHovered(false); setImgIdx(0); }}
     >

@@ -2,25 +2,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap');
 @import 'tailwindcss';
 
-@keyframes hero-image-enter {
-  from { transform: scale(1.08); }
-  to { transform: scale(1); }
-}
-
-.hero-image-enter {
-  animation: hero-image-enter 3s cubic-bezier(0.2, 0.65, 0.3, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-image-enter { animation: none; }
-}
-
 @theme {
   --color-primary: #1B1B1B;
   --color-ivory: #F4EFE6;
-  --color-gold: #E4572E;
-  --color-gold-light: #F07856;
-  --color-terracotta: #E4572E;
+  --color-gold: #8B6721;
+  --color-gold-light: #A47E36;
+  --color-terracotta: #A34735;
   --color-slate: #3A3A3A;
   --color-slate-light: #5A5A5A;
   --color-card: #FFFFFF;
@@ -38,8 +25,8 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #F4EFE6;
-    color: #1B1B1B;
+    background-color: var(--color-ivory);
+    color: var(--color-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -50,7 +37,7 @@
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #E4572E transparent;
+    scrollbar-color: var(--color-gold) transparent;
   }
 
   *::-webkit-scrollbar {
@@ -63,7 +50,7 @@
   }
 
   *::-webkit-scrollbar-thumb {
-    background-color: #E4572E;
+    background-color: var(--color-gold);
     border-radius: 2px;
   }
 }
