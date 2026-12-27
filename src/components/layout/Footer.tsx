@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="max-w-screen-xl mx-auto px-6 lg:px-10 pt-16 pb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
         {/* Brand */}
         <div>
-          <div className="mb-4"><BrandLogo inverse /></div>
+          <div className="mb-4"><BrandLogo className="h-20 w-20" /></div>
           <p className="text-sm leading-relaxed text-ivory/60 mb-6">
             Every Step, Refined. Premium footwear crafted for the modern Western Asia wardrobe.
           </p>

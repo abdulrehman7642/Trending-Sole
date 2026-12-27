@@ -4,6 +4,7 @@ import ProductCard from '../components/ui/ProductCard';
 import { formatPrice } from '../data/products';
 import { useApp } from '../context/AppContext';
 import { Product } from '../types';
+import BrandLogo from '../components/ui/BrandLogo';
 
 function FeaturedImage({ product }: { product: Product }) {
   const images = (Array.isArray(product.images) ? product.images : []).filter((url): url is string => typeof url === 'string' && url.trim().length > 0);
@@ -174,6 +175,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-primary py-20 px-6 lg:px-10">
         <div className="max-w-screen-xl mx-auto flex flex-col md:flex-row items-center gap-12">
           <div className="flex-1">
+            <BrandLogo className="h-16 w-16 mb-5" />
             <p className="text-xs tracking-[0.3em] uppercase text-gold font-medium mb-4">The Signature Collection</p>
             <h2 className="font-serif text-5xl lg:text-6xl text-ivory leading-tight mb-6">
               Crafted for<br />Every Occasion

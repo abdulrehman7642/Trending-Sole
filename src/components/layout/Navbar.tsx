@@ -53,9 +53,10 @@ export default function Navbar() {
           {/* Logo */}
           <button
             onClick={() => navigate('home')}
-            className="font-serif text-lg sm:text-2xl font-semibold text-primary tracking-wide sm:tracking-wider whitespace-nowrap absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0"
+            aria-label="TREND SOLE UAE home"
+            className="whitespace-nowrap absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0"
           >
-            <BrandLogo />
+            <BrandLogo priority className="h-11 w-11 sm:h-12 sm:w-12 lg:h-14 lg:w-14" />
           </button>
 
           {/* Desktop nav */}
@@ -155,7 +156,7 @@ export default function Navbar() {
           <div className="absolute inset-0 bg-primary/60" onClick={() => setMobileOpen(false)} />
           <div className="absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] overflow-y-auto bg-ivory flex flex-col">
             <div className="flex items-center justify-between p-6 border-b border-border">
-              <BrandLogo />
+              <BrandLogo className="h-14 w-14" />
               <button onClick={() => setMobileOpen(false)} className="text-slate">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />

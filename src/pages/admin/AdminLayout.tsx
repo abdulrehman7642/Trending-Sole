@@ -2,6 +2,7 @@ import { supabase } from '../../lib/supabase';
 import { useState, ReactNode } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Page } from '../../types';
+import BrandLogo from '../../components/ui/BrandLogo';
 
 interface NavItem {
   label: string;
@@ -36,8 +37,13 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         <div className="px-5 py-6 border-b border-ivory/10 flex items-center justify-between">
           {sidebarOpen && (
             <div>
-              <div className="font-serif text-xl tracking-wider">Trending Sole</div>
-              <div className="text-[9px] tracking-widest uppercase text-ivory/40 mt-0.5">Admin Portal</div>
+              <div className="flex items-center gap-3 min-w-0">
+                <BrandLogo className="h-12 w-12" />
+                <div className="min-w-0">
+                  <div className="font-serif text-lg tracking-wider">TREND SOLE UAE</div>
+                  <div className="text-[9px] tracking-widest uppercase text-ivory/50 mt-0.5">Admin Portal</div>
+                </div>
+              </div>
             </div>
           )}
           <button
