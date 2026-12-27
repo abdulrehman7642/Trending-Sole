@@ -20,7 +20,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   return (
     <div
-      className="group flex flex-col bg-card rounded-sm overflow-hidden transition-shadow hover:shadow-lg cursor-pointer"
+      className="group flex flex-col bg-card rounded-sm overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:transform-none cursor-pointer"
       onMouseEnter={() => { setHovered(true); if (product.images[1]) setImgIdx(1); }}
       onMouseLeave={() => { setHovered(false); setImgIdx(0); }}
     >
@@ -70,12 +70,6 @@ export default function ProductCard({ product }: ProductCardProps) {
       </div>
 
       <div className="flex flex-col">
-        <button
-          onClick={(e) => { e.stopPropagation(); openProduct(); }}
-          className="bg-primary/90 text-ivory text-[10px] tracking-widest uppercase py-2.5 text-center font-semibold hover:bg-slate transition-colors"
-        >
-          Quick View
-        </button>
         <button
           onClick={(e) => { e.stopPropagation(); openProduct(); }}
           className="bg-gold text-primary text-[10px] tracking-widest uppercase py-2.5 text-center font-semibold hover:bg-gold-light transition-colors"

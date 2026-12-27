@@ -234,7 +234,6 @@ function ProductDetail({ product }: { product: import('../types').Product }) {
             <div className="bg-card border border-border rounded-sm p-4 space-y-3">
               {[
                 { icon: '🚚', text: 'Free delivery across the UAE' },
-                { icon: '↩', text: 'Easy 30-day returns & exchanges' },
                 { icon: '📦', text: 'Cash on Delivery available nationwide' },
               ].map((item) => (
                 <div key={item.text} className="flex items-center gap-3 text-xs text-slate">

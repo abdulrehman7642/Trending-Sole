@@ -1,7 +1,6 @@
 import SubscribeForm from '../components/ui/SubscribeForm';
 import { useEffect, useState } from 'react';
 import ProductCard from '../components/ui/ProductCard';
-import { formatPrice } from '../data/products';
 import { useApp } from '../context/AppContext';
 import { Product } from '../types';
 
@@ -44,8 +43,6 @@ export default function HomePage() {
   useEffect(() => {
     setHeroIdx(0);
   }, [heroSlides.length]);
-  // Retained only for compatibility with the hidden legacy markup below.
-  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const featured = products.filter((p) => p.isFeatured);
   const editorialProducts = featured.slice(0, 4);
   const newArrivals = products.filter((p) => p.isNew).slice(0, 4);
@@ -91,7 +88,7 @@ export default function HomePage() {
             inert={i !== heroIdx}
             className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${i === heroIdx ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
           >
-            <img src={slide.bg} alt={slide.title} className="w-full h-full object-cover opacity-60" />
+            <img src={slide.bg} alt={slide.title} className={`w-full h-full object-cover opacity-60 ${i === heroIdx ? 'hero-image-enter' : ''}`} />
             <div className="absolute inset-0 bg-gradient-to-r from-primary/80 via-primary/30 to-transparent" />
           </div>
         ))}
@@ -230,10 +227,9 @@ export default function HomePage() {
 
       {/* Features strip */}
       <section className="border-y border-border py-10">
-        <div className="max-w-screen-xl mx-auto px-6 lg:px-10 grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="max-w-screen-xl mx-auto px-6 lg:px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {[
             { icon: '🚚', title: 'Free Shipping', sub: 'Across the UAE' },
-            { icon: '↩', title: '30-Day Returns', sub: 'Hassle-free exchanges' },
             { icon: '🔒', title: 'Cash on Delivery', sub: 'Pay when your order arrives' },
             { icon: '✦', title: 'Premium Quality', sub: 'Curated with care' },
           ].map((f) => (
@@ -259,50 +255,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Legacy quick-view modal removed. */}
-      {quickViewProduct ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-primary/50 backdrop-blur-sm" onClick={() => setQuickViewProduct(null)} />
-          <div className="relative bg-ivory rounded-sm max-w-2xl w-full shadow-2xl max-h-[90dvh] overflow-y-auto">
-            <button
-              onClick={() => setQuickViewProduct(null)}
-              className="absolute top-4 right-4 z-10 w-8 h-8 bg-white rounded-full flex items-center justify-center text-slate hover:text-primary"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-            <div className="flex flex-col sm:flex-row">
-              <div className="sm:w-64 aspect-square bg-stone-100 flex-shrink-0">
-                <img src={quickViewProduct.images[0]} alt={quickViewProduct.name} className="w-full h-full object-cover" />
-              </div>
-              <div className="p-6 flex flex-col justify-between gap-4">
-                <div>
-                  <p className="text-xs tracking-widest uppercase text-muted">{quickViewProduct.subCategory}</p>
-                  <h3 className="font-serif text-2xl text-primary mt-1">{quickViewProduct.name}</h3>
-                  <div className="flex items-center gap-3 mt-2">
-                    {quickViewProduct.salePrice ? (
-                      <>
-                        <span className="font-semibold text-terracotta">{formatPrice(quickViewProduct.salePrice)}</span>
-                        <span className="text-sm text-muted line-through">{formatPrice(quickViewProduct.price)}</span>
-                      </>
-                    ) : (
-                      <span className="font-semibold text-primary">{formatPrice(quickViewProduct.price)}</span>
-                    )}
-                  </div>
-                  <p className="text-sm text-slate mt-3 leading-relaxed">{quickViewProduct.description.substring(0, 120)}…</p>
-                </div>
-                <button
-                  onClick={() => { navigate('pdp', { id: quickViewProduct.id }); setQuickViewProduct(null); }}
-                  className="bg-primary text-ivory text-xs tracking-widest uppercase py-3.5 font-semibold hover:bg-slate transition-colors"
-                >
-                  View Full Details
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }
