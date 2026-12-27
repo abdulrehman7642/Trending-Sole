@@ -2,6 +2,42 @@ import { supabase } from '../../lib/supabase';
 import { ChangeEvent, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 
+const suggestedColorNames = [
+  'Black', 'White', 'Gray', 'Grey', 'Charcoal', 'Navy', 'Blue', 'Red', 'Burgundy', 'Green',
+  'Olive', 'Yellow', 'Orange', 'Brown', 'Tan', 'Beige', 'Cream', 'Gold', 'Silver', 'Pink',
+  'Purple', 'Rose Gold', 'Off White', 'Midnight Black',
+];
+
+const customNamedColors: Record<string, string> = {
+  charcoal: '#36454F',
+  burgundy: '#800020',
+  cream: '#FFFDD0',
+  camel: '#C19A6B',
+  taupe: '#483C32',
+  'rose gold': '#B76E79',
+  'off white': '#F7F4ED',
+  'midnight black': '#141414',
+};
+
+function resolveColorHex(value: string): string | null {
+  const normalized = value.trim().toLowerCase().replace(/[\s_-]+/g, ' ');
+  if (!normalized) return null;
+  const customColor = customNamedColors[normalized];
+  if (customColor) return customColor;
+
+  const cssColor = value.trim().replace(/[\s_-]+/g, '');
+  if (!CSS.supports('color', cssColor)) return null;
+  const context = document.createElement('canvas').getContext('2d');
+  if (!context) return null;
+  context.fillStyle = cssColor;
+  const resolved = context.fillStyle;
+  if (!resolved.startsWith('#')) return null;
+  const hex = resolved.slice(1);
+  if (hex.length === 3) return `#${hex.split('').map((digit) => digit + digit).join('')}`;
+  if (hex.length >= 6) return `#${hex.slice(0, 6)}`;
+  return null;
+}
+
 export default function AdminAddProduct() {
   const { navigate, showToast, pageParams, products, refreshCatalog } = useApp();
   const existing = products.find((p) => p.id === pageParams.id);
@@ -87,8 +123,9 @@ export default function AdminAddProduct() {
   };
 
   const addColor = () => {
-    if (newColorName) {
-      setColors([...colors, { name: newColorName, hex: newColorHex }]);
+    const colorName = newColorName.trim();
+    if (colorName && !colors.some((color) => color.name.toLowerCase() === colorName.toLowerCase())) {
+      setColors([...colors, { name: colorName, hex: resolveColorHex(colorName) || newColorHex }]);
       setNewColorName('');
     }
   };
@@ -214,10 +251,25 @@ export default function AdminAddProduct() {
               <div className="flex gap-2 mb-3">
                 <input
                   value={newColorName}
-                  onChange={(e) => setNewColorName(e.target.value)}
-                  placeholder="Color name (e.g. Midnight Black)"
+                  list="product-color-suggestions"
+                  onChange={(e) => {
+                    const colorName = e.target.value;
+                    setNewColorName(colorName);
+                    const hex = resolveColorHex(colorName);
+                    if (hex) setNewColorHex(hex);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      addColor();
+                    }
+                  }}
+                  placeholder="Type a color (e.g. Black)"
                   className="flex-1 min-w-0 border border-border rounded-sm px-3 py-2 text-sm outline-none focus:border-primary bg-ivory font-sans"
                 />
+                <datalist id="product-color-suggestions">
+                  {suggestedColorNames.map((colorName) => <option key={colorName} value={colorName} />)}
+                </datalist>
                 <input
                   type="color"
                   value={newColorHex}
@@ -228,6 +280,7 @@ export default function AdminAddProduct() {
                   Add
                 </button>
               </div>
+              <p className="mb-3 text-xs text-muted">Named colors update the swatch automatically. Use the picker for a custom shade.</p>
               <div className="flex flex-wrap gap-2">
                 {colors.map((c) => (
                   <span key={c.name} className="flex items-center gap-2 border border-border text-xs px-2.5 py-1 rounded-sm">
