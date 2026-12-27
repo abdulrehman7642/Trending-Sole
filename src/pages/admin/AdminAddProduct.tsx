@@ -43,7 +43,7 @@ export default function AdminAddProduct() {
   const existing = products.find((p) => p.id === pageParams.id);
   const isEdit = Boolean(pageParams.id);
   const [saving, setSaving] = useState(false);
-  const existingBrand = existing?.tags?.find((tag) => ['nike', 'adidas', 'skechers', 'puma', 'anta sports'].includes(tag.toLowerCase())) || '';
+  const existingBrand = existing?.tags?.find((tag) => ['nike', 'adidas', 'skechers', 'puma', 'anta sports', 'hoka', 'reebok', 'new balance', 'on running', 'asics'].includes(tag.toLowerCase())) || '';
 
   const [form, setForm] = useState({
     name: existing?.name || '',
@@ -167,6 +167,11 @@ export default function AdminAddProduct() {
                 <option value="Skechers">Skechers</option>
                 <option value="PUMA">PUMA</option>
                 <option value="Anta Sports">Anta Sports</option>
+                <option value="Hoka">Hoka</option>
+                <option value="Reebok">Reebok</option>
+                <option value="New Balance">New Balance</option>
+                <option value="On Running">On Running</option>
+                <option value="ASICS">ASICS</option>
                 <option value="Other">Other</option>
               </select>
             </div>

@@ -3,14 +3,24 @@ import { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Page } from '../../types';
 
-const navLinks: { label: string; page: Page; params?: Record<string, string> }[] = [
-  { label: 'Sale', page: 'plp-sale' },
-  { label: 'New Arrivals', page: 'plp-new' },
+type NavLink = { label: string; page: Page; params?: Record<string, string> };
+
+const brandLinks: NavLink[] = [
   { label: 'Nike', page: 'plp-brand', params: { brand: 'Nike' } },
   { label: 'adidas', page: 'plp-brand', params: { brand: 'adidas' } },
   { label: 'Skechers', page: 'plp-brand', params: { brand: 'Skechers' } },
   { label: 'PUMA', page: 'plp-brand', params: { brand: 'PUMA' } },
   { label: 'Anta Sports', page: 'plp-brand', params: { brand: 'Anta Sports' } },
+  { label: 'Hoka', page: 'plp-brand', params: { brand: 'Hoka' } },
+  { label: 'Reebok', page: 'plp-brand', params: { brand: 'Reebok' } },
+  { label: 'New Balance', page: 'plp-brand', params: { brand: 'New Balance' } },
+  { label: 'On Running', page: 'plp-brand', params: { brand: 'On Running' } },
+  { label: 'ASICS', page: 'plp-brand', params: { brand: 'ASICS' } },
+];
+
+const navLinks: NavLink[] = [
+  { label: 'Sale', page: 'plp-sale' },
+  { label: 'New Arrivals', page: 'plp-new' },
   { label: 'Men', page: 'plp-men' },
   { label: 'Women', page: 'plp-women' },
   { label: 'Kids', page: 'plp-kids' },
@@ -18,7 +28,7 @@ const navLinks: { label: string; page: Page; params?: Record<string, string> }[]
 
 export default function Navbar() {
   const { navigate, cartCount, page, pageParams, setCartOpen, cartOpen, wishlist } = useApp();
-  const isLinkActive = (link: (typeof navLinks)[number]) =>
+  const isLinkActive = (link: NavLink) =>
     page === link.page && (!link.params?.brand || link.params.brand.toLowerCase() === (pageParams.brand || '').toLowerCase());
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -71,6 +81,25 @@ export default function Navbar() {
                 {link.label}
               </button>
             ))}
+            <details className="group relative">
+              <summary className={`list-none cursor-pointer text-xs tracking-widest uppercase font-medium transition-colors hover:text-gold ${page === 'plp-brand' ? 'text-gold' : 'text-slate'}`}>
+                Brands
+              </summary>
+              <div className="absolute left-0 top-full z-50 mt-3 min-w-48 border border-border bg-ivory py-2 shadow-lg">
+                {brandLinks.map((link) => (
+                  <button
+                    key={link.label}
+                    onClick={(event) => {
+                      navigate(link.page, link.params);
+                      event.currentTarget.closest('details')?.removeAttribute('open');
+                    }}
+                    className={`block w-full px-4 py-2 text-left text-xs transition-colors hover:bg-primary/5 hover:text-gold ${isLinkActive(link) ? 'text-gold' : 'text-slate'}`}
+                  >
+                    {link.label}
+                  </button>
+                ))}
+              </div>
+            </details>
           </nav>
 
           {/* Actions */}
@@ -163,6 +192,17 @@ export default function Navbar() {
               </button>
             </div>
             <nav className="flex flex-col p-6 gap-1">
+              <p className="px-4 pt-1 pb-2 text-[10px] tracking-[0.2em] uppercase text-muted">Shop by brand</p>
+              {brandLinks.map((link) => (
+                <button
+                  key={link.label}
+                  onClick={() => { navigate(link.page, link.params); setMobileOpen(false); }}
+                  className={`text-left text-sm tracking-widest uppercase font-medium py-3 px-4 rounded transition-colors hover:bg-primary/5 ${isLinkActive(link) ? 'text-gold bg-primary/5' : 'text-slate'}`}
+                >
+                  {link.label}
+                </button>
+              ))}
+              <p className="px-4 pt-4 pb-2 text-[10px] tracking-[0.2em] uppercase text-muted">Shop by collection</p>
               {navLinks.map((link) => (
                 <button
                   key={link.label}
